@@ -1,0 +1,55 @@
+# Horse Racing Tracker
+
+## Proje amacı
+ABD at yarışı verilerini çekip **tişört tasarımına değer** yarışları ve atları öne çıkaran kişisel bir web aracı.
+Kullanıcı Etsy'de at yarışı temalı tişört satıyor; bu araç hangi yarış/atın o gün veya hafta öne çıktığını tarih bazlı gösterecek.
+Amaç tüm sonuçları listelemek değil, **filtrelemek**.
+
+## Kullanıcı hakkında
+- Kod yazmadan önce, büyük adımlarda plan sun ve onay bekle.
+- **Filtreleme/puanlama modülünü (`filtering`) kullanıcı kendisi yazacak.** Bu modülde kodu senin yazman yerine yol göster, örnek ver, kodunu incele.
+- İletişim dili: Türkçe. Kod, değişken adları ve commit mesajları: İngilizce.
+
+## İş kuralları (filtreleme mantığı)
+ABD'de neredeyse her gün birçok hipodromda yüzlerce yarış koşulur; çoğu ilgisizdir.
+Yarış sınıfları (aşağıdan yukarıya): Claiming → Allowance → Stakes → Graded Stakes (G3 < G2 < G1).
+
+İlk filtre kuralları:
+- **G1** yarışlar her zaman gösterilir.
+- **G2 / G3** yarışlar, öne çıkan bir hikâye varsa gösterilir.
+- Claiming / Allowance yarışlar gizlenir.
+- Büyük organizasyonlar öne çıkarılır: Kentucky Derby, Preakness, Belmont (Triple Crown), Breeders' Cup, Saratoga sezonu vb.
+- **Hikâye sinyalleri** (puanı artırır): sürpriz kazanan (yüksek ganyan), seri galibiyet, atın haberlerde veya liderlik listelerinde geçmesi.
+- **Yaklaşan büyük yarışlar** da gösterilmeli; tişört yarıştan *önce* listelenmeli.
+
+## Veri kaynakları
+1. **Apify – Equibase scraper'ı** (ana veri): yarış sonuçları, grade, kazanan, jokey, antrenör, ganyan. Kullanım başına ücretli; gereksiz çağrı yapma, sadece ihtiyaç duyulan tarihleri çek.
+2. **BloodHorse verisi** (hikâye/popülerlik katmanı): haberler, stakes entry'leri, liderlik listeleri. Resmi olmayan bir API; erişim yöntemi henüz netleşmedi.
+- İki kaynak **at ismi** üzerinden birleştirilir. İsimler farklı yazılabilir (ör. "Sovereignty (KY)" ve "Sovereignty"), karşılaştırmadan önce normalize edilmeli.
+
+## Mimari: 4 modül
+Her modülün tek bir işi var; birbirine sadece net arayüzlerle bağlanırlar.
+1. **fetcher**: API'lerden ham veriyi çeker. Başka iş yapmaz.
+2. **database**: Ham veriyi tablolara kaydeder (yarışlar, atlar, sonuçlar).
+3. **filtering**: Yarış/at önemli mi, tasarıma değer mi kararını verir; puan hesaplar. (Kullanıcı yazıyor.)
+4. **ui**: Tarih/hafta seçilir, filtrelenmiş sonuçlar gösterilir.
+
+## Teknoloji (başlangıç önerisi, kesinleşmedi)
+- Python
+- SQLite
+- Streamlit (ilk arayüz için; ileride değişebilir)
+- Günlük otomatik veri çekme: cron veya GitHub Actions
+Stack'i kesinleştirmeden önce kullanıcıyla konuş.
+
+## Kurallar
+- API anahtarları ve gizli bilgiler koda yazılmaz; `.env` dosyasında tutulur ve `.env` `.gitignore`'a eklenir.
+- Küçük adımlarla ilerle; her çalışan adımdan sonra commit önerebilirsin.
+- Yeni bağımlılık eklemeden önce nedenini söyle.
+- Kod çalıştırılıp test edilmeden bir adım "bitti" sayılmaz.
+
+## Alınan kararlar
+<!-- Önemli kararları buraya tarih ve kısa gerekçeyle ekle. -->
+- Veri kaynağı: Apify (Equibase) + BloodHorse ile başlanacak.
+- Proje 4 modüle bölünecek; ayrı alt ajanlar kullanılmayacak, tek oturumda modül modül ilerlenecek.
+- 2026-12-18: Stack kesinleşti: Python 3.13 + SQLite + Streamlit. Kişisel araç için en hızlı başlangıç.
+- 2026-12-18: Apify token'ı henüz yok; fetcher önce `sample_data/` içindeki sahte veriyle geliştirilecek, ücretli çağrı yapılmayacak.
