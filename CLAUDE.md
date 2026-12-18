@@ -53,3 +53,5 @@ Stack'i kesinleştirmeden önce kullanıcıyla konuş.
 - Proje 4 modüle bölünecek; ayrı alt ajanlar kullanılmayacak, tek oturumda modül modül ilerlenecek.
 - 2026-12-18: Stack kesinleşti: Python 3.13 + SQLite + Streamlit. Kişisel araç için en hızlı başlangıç.
 - 2026-12-18: Apify token'ı henüz yok; fetcher önce `sample_data/` içindeki sahte veriyle geliştirilecek, ücretli çağrı yapılmayacak.
+- 2026-12-18: Ortak veri yapıları (`Race`, `Result`, `Horse`), at ismi normalize ve ham veri parser'ı `common/` paketinde. 4 modül birbirine değil `common`'a bağımlı olsun diye. Kaynağa özel alan adları sadece `common/parsing.py`'de.
+- 2026-12-18: Maiden yarışları ayrı bir sınıf (`RaceClass.MAIDEN`); gösterilip gösterilmeyeceği filtering'de kararlaştırılacak.

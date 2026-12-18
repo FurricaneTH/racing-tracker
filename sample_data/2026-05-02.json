@@ -1,0 +1,63 @@
+{
+  "_note": "FAKE sample data for development",
+  "date": "2026-05-02",
+  "tracks": [
+    {
+      "track_code": "CD",
+      "track_name": "Churchill Downs",
+      "races": [
+        {
+          "race_number": 12,
+          "race_name": "Kentucky Derby",
+          "race_type": "STK",
+          "grade": "1",
+          "purse": 5000000,
+          "distance": "1 1/4 Miles",
+          "surface": "Dirt",
+          "results": [
+            {"finish_position": 1, "horse_name": "Copper Lantern", "jockey": "Dale Hollis", "trainer": "Marcy Penn", "odds": 8.2, "win_payout": 18.40},
+            {"finish_position": 2, "horse_name": "Northern Quill (KY)", "jockey": "Ramon Ortiz Vega", "trainer": "Ed Calloway", "odds": 3.5},
+            {"finish_position": 3, "horse_name": "Silent Harbor (FL)", "jockey": "Kenji Arata", "trainer": "Lou Brandt", "odds": 12.0}
+          ]
+        },
+        {
+          "race_number": 10,
+          "race_name": "Turf Classic Stakes",
+          "race_type": "STK",
+          "grade": "1",
+          "purse": 1000000,
+          "distance": "1 1/8 Miles",
+          "surface": "Turf",
+          "results": [
+            {"finish_position": 1, "horse_name": "Midnight Ledger (GB)", "jockey": "Ann Doyle", "trainer": "Lou Brandt", "odds": 30.0, "win_payout": 62.00},
+            {"finish_position": 2, "horse_name": "Paper Kite (IRE)", "jockey": "Kenji Arata", "trainer": "Lou Brandt", "odds": 1.9}
+          ]
+        },
+        {
+          "race_number": 3,
+          "race_name": null,
+          "race_type": "CLM",
+          "grade": null,
+          "purse": 40000,
+          "distance": "6 Furlongs",
+          "surface": "Dirt",
+          "results": [
+            {"finish_position": 1, "horse_name": "Rusty Gate (KY)", "jockey": "Tom Weller", "trainer": "Gus Farr", "odds": 2.8, "win_payout": 7.60}
+          ]
+        },
+        {
+          "race_number": 1,
+          "race_name": null,
+          "race_type": "MSW",
+          "grade": null,
+          "purse": 120000,
+          "distance": "5 1/2 Furlongs",
+          "surface": "Dirt",
+          "results": [
+            {"finish_position": 1, "horse_name": "First Light (KY)", "jockey": "Ramon Ortiz Vega", "trainer": "Ed Calloway", "odds": 1.2, "win_payout": 4.40}
+          ]
+        }
+      ]
+    }
+  ]
+}
