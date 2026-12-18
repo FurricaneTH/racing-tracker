@@ -7,7 +7,7 @@ Amaç tüm sonuçları listelemek değil, **filtrelemek**.
 
 ## Kullanıcı hakkında
 - Kod yazmadan önce, büyük adımlarda plan sun ve onay bekle.
-- **Filtreleme/puanlama modülünü (`filtering`) kullanıcı kendisi yazacak.** Bu modülde kodu senin yazman yerine yol göster, örnek ver, kodunu incele.
+- Filtreleme/puanlama modülünü (`filtering`) Claude yazar (kullanıcı 2026-12-18'de vazgeçti). Puan değerleri `filtering/scoring.py` başındaki sabitlerde; kullanıcı bunları ayarlayabilir.
 - İletişim dili: Türkçe. Kod, değişken adları ve commit mesajları: İngilizce.
 
 ## İş kuralları (filtreleme mantığı)
@@ -31,7 +31,7 @@ Yarış sınıfları (aşağıdan yukarıya): Claiming → Allowance → Stakes 
 Her modülün tek bir işi var; birbirine sadece net arayüzlerle bağlanırlar.
 1. **fetcher**: API'lerden ham veriyi çeker. Başka iş yapmaz.
 2. **database**: Ham veriyi tablolara kaydeder (yarışlar, atlar, sonuçlar).
-3. **filtering**: Yarış/at önemli mi, tasarıma değer mi kararını verir; puan hesaplar. (Kullanıcı yazıyor.)
+3. **filtering**: Yarış/at önemli mi, tasarıma değer mi kararını verir; puan hesaplar. Veritabanına dokunmaz; atın geçmişi dışarıdan verilir.
 4. **ui**: Tarih/hafta seçilir, filtrelenmiş sonuçlar gösterilir.
 
 ## Teknoloji (başlangıç önerisi, kesinleşmedi)
@@ -54,4 +54,6 @@ Stack'i kesinleştirmeden önce kullanıcıyla konuş.
 - 2026-12-18: Stack kesinleşti: Python 3.13 + SQLite + Streamlit. Kişisel araç için en hızlı başlangıç.
 - 2026-12-18: Apify token'ı henüz yok; fetcher önce `sample_data/` içindeki sahte veriyle geliştirilecek, ücretli çağrı yapılmayacak.
 - 2026-12-18: Ortak veri yapıları (`Race`, `Result`, `Horse`), at ismi normalize ve ham veri parser'ı `common/` paketinde. 4 modül birbirine değil `common`'a bağımlı olsun diye. Kaynağa özel alan adları sadece `common/parsing.py`'de.
-- 2026-12-18: Maiden yarışları ayrı bir sınıf (`RaceClass.MAIDEN`); gösterilip gösterilmeyeceği filtering'de kararlaştırılacak.
+- 2026-12-18: Maiden yarışları ayrı bir sınıf (`RaceClass.MAIDEN`); Claiming/Allowance gibi gizlenir.
+- 2026-12-18: G2/G3 ve grade'siz Stakes için "hikâye" = sürpriz kazanan (ganyan ≥ $20), seri galibiyet (≥ 2 üst üste), büyük organizasyon veya Saratoga sezonu. Hikâye yoksa gizlenir.
+- 2026-12-18: Büyük organizasyonlar yarış adında küçük harf + kesme işaretsiz alt metin aramasıyla tanınır; Saratoga sezonu hipodrom kodu `SAR` + Temmuz–Eylül ile.
