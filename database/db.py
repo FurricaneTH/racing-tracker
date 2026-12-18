@@ -118,6 +118,14 @@ def get_races(conn: sqlite3.Connection, start: date, end: date) -> list[Race]:
     return [_race_from_row(conn, row) for row in race_rows]
 
 
+def get_date_bounds(conn: sqlite3.Connection) -> tuple[date, date] | None:
+    """(earliest, latest) race date stored, or None when the database is empty."""
+    row = conn.execute("SELECT MIN(race_date), MAX(race_date) FROM races").fetchone()
+    if row[0] is None:
+        return None
+    return date.fromisoformat(row[0]), date.fromisoformat(row[1])
+
+
 def get_horse_results(conn: sqlite3.Connection, horse: Horse) -> list[tuple[Race, Result]]:
     """Every result of one horse (matched by normalized name), oldest first. Useful for win streaks."""
     rows = conn.execute(

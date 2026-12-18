@@ -90,3 +90,10 @@ def test_file_database_persists(tmp_path):
     c = db.connect(path)
     assert len(db.get_races(c, date(2026, 5, 3), date(2026, 5, 3))) == 3
     c.close()
+
+
+def test_date_bounds(conn):
+    assert db.get_date_bounds(conn) is None
+    for day in ("2026-05-03", "2026-04-04"):
+        db.save_races(conn, _sample(day))
+    assert db.get_date_bounds(conn) == (date(2026, 4, 4), date(2026, 5, 3))

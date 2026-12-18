@@ -1,6 +1,7 @@
 from database.db import (
     DEFAULT_DB_PATH,
     connect,
+    get_date_bounds,
     get_horse_results,
     get_races,
     is_fetched,
@@ -12,6 +13,7 @@ from database.db import (
 __all__ = [
     "DEFAULT_DB_PATH",
     "connect",
+    "get_date_bounds",
     "get_horse_results",
     "get_races",
     "is_fetched",
