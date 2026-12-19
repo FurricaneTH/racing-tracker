@@ -1,48 +1,68 @@
-{
-  "_note": "FAKE sample data for development",
-  "date": "2026-05-03",
-  "tracks": [
-    {
-      "track_code": "BEL",
-      "track_name": "Belmont at the Big A",
-      "races": [
-        {
-          "race_number": 7,
-          "race_name": "Spring Fling Stakes",
-          "race_type": "STK",
-          "grade": null,
-          "purse": 150000,
-          "distance": "6 Furlongs",
-          "surface": "Dirt",
-          "results": [
-            {"finish_position": 1, "horse_name": "Rosie's Ribbon (NY)", "jockey": "Dale Hollis", "trainer": "Marcy Penn", "odds": 2.0, "win_payout": 6.00}
-          ]
-        },
-        {
-          "race_number": 4,
-          "race_name": null,
-          "race_type": "AOC",
-          "grade": null,
-          "purse": 85000,
-          "distance": "1 Mile",
-          "surface": "Turf",
-          "results": [
-            {"finish_position": 1, "horse_name": "Late Supper (OH)", "jockey": "Ann Doyle", "trainer": "Gus Farr", "odds": 6.5, "win_payout": 15.00}
-          ]
-        },
-        {
-          "race_number": 2,
-          "race_name": null,
-          "race_type": "MCL",
-          "grade": null,
-          "purse": 25000,
-          "distance": "6 Furlongs",
-          "surface": "Dirt",
-          "results": [
-            {"finish_position": 1, "horse_name": "Slow Clap (NY)", "jockey": "Tom Weller", "trainer": "Gus Farr", "odds": 9.0, "win_payout": 20.00}
-          ]
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "race_date": "2026-05-03",
+    "track_code": "BEL",
+    "track_name": "Belmont at the Big A",
+    "race_number": 7,
+    "race_name": "Spring Fling Stakes",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "distance": "6 Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 150000,
+    "win_payout": 6.0,
+    "winner_horse": "Rosie's Ribbon (NY)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Rosie's Ribbon (NY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-05-03",
+    "track_code": "BEL",
+    "track_name": "Belmont at the Big A",
+    "race_number": 4,
+    "race_name": null,
+    "race_type": "Allowance Optional Claiming",
+    "race_cancelled": false,
+    "distance": "1 Mile",
+    "surface": "Turf",
+    "purse_usd": 85000,
+    "win_payout": 15.0,
+    "winner_horse": "Late Supper (OH)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Late Supper (OH)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-05-03",
+    "track_code": "BEL",
+    "track_name": "Belmont at the Big A",
+    "race_number": 2,
+    "race_name": null,
+    "race_type": "Maiden Claiming",
+    "race_cancelled": false,
+    "distance": "6 Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 25000,
+    "win_payout": 20.0,
+    "winner_horse": "Slow Clap (NY)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Slow Clap (NY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  }
+]

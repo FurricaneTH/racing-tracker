@@ -1,9 +1,10 @@
 """Fetch the dates that are missing from the database, parse them and save them.
 
-    python sync.py --start 2026-04-01 --end 2026-05-31            # sample data
-    python sync.py --start 2026-05-02 --end 2026-05-02 --source sample
+    python sync.py --start 2026-11-28 --end 2026-11-29 --source equibase   # real data (paid)
+    python sync.py --start 2026-04-01 --end 2026-05-31                     # fake sample data
 
 Only dates absent from fetch_log are fetched, so re-running costs nothing.
+Consecutive missing dates are fetched in one call (one paid actor run).
 Raw responses are also written to raw_data/<source>/<date>.json for debugging.
 """
 
@@ -12,23 +13,38 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import sys
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import database as db
 from common.parsing import parse_day
-from fetcher import Fetcher, get_fetcher
+from fetcher import Fetcher, FetchError, get_fetcher
 
 RAW_DIR = Path(__file__).resolve().parent / "raw_data"
+MAX_DAYS_PER_SYNC = 31  # guard against an accidental expensive range
 
 
 @dataclass
 class SyncReport:
     fetched: list[date] = field(default_factory=list)
     empty: list[date] = field(default_factory=list)  # source had nothing (e.g. no racing)
+    failed: list[date] = field(default_factory=list)  # source error: not marked, retried next run
+    errors: list[str] = field(default_factory=list)
     skipped: int = 0  # already in fetch_log
     races_saved: int = 0
+
+
+def contiguous_ranges(days: list[date]) -> list[tuple[date, date]]:
+    """[1, 2, 3, 5, 6] -> [(1, 3), (5, 6)] (dates assumed sorted)."""
+    ranges: list[tuple[date, date]] = []
+    for day in days:
+        if ranges and day == ranges[-1][1] + timedelta(days=1):
+            ranges[-1] = (ranges[-1][0], day)
+        else:
+            ranges.append((day, day))
+    return ranges
 
 
 def sync(
@@ -50,19 +66,28 @@ def sync(
     todo = db.missing_dates(conn, fetcher.source, start, end)
     report.skipped = (end - start).days + 1 - len(todo)
 
-    for day in todo:
-        raw = fetcher.fetch_day(day)
-        if raw is None:
-            report.empty.append(day)
-        else:
-            if raw_dir is not None:
-                out = raw_dir / fetcher.source / f"{day.isoformat()}.json"
-                out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_text(json.dumps(raw, indent=2))
-            report.races_saved += db.save_races(conn, parse_day(raw))
-            report.fetched.append(day)
-        if day < today:
-            db.mark_fetched(conn, fetcher.source, day)
+    for range_start, range_end in contiguous_ranges(todo):
+        days = [range_start + timedelta(days=i) for i in range((range_end - range_start).days + 1)]
+        try:
+            by_day = fetcher.fetch_range(range_start, range_end)
+        except FetchError as exc:
+            report.failed.extend(days)
+            report.errors.append(str(exc))
+            continue
+
+        for day in days:
+            raw = by_day.get(day)
+            if raw:
+                if raw_dir is not None:
+                    out = raw_dir / fetcher.source / f"{day.isoformat()}.json"
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_text(json.dumps(raw, indent=2, default=str))
+                report.races_saved += db.save_races(conn, parse_day(raw))
+                report.fetched.append(day)
+            else:
+                report.empty.append(day)
+            if day < today:
+                db.mark_fetched(conn, fetcher.source, day)
     return report
 
 
@@ -70,17 +95,26 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--start", type=date.fromisoformat, required=True)
     parser.add_argument("--end", type=date.fromisoformat, required=True)
-    parser.add_argument("--source", default="sample")
+    parser.add_argument("--source", default="sample", help="sample (free, fake) or equibase (paid)")
     parser.add_argument("--db", type=Path, default=db.DEFAULT_DB_PATH)
     args = parser.parse_args()
     if args.end < args.start:
         parser.error("--end is before --start")
+    if (args.end - args.start).days + 1 > MAX_DAYS_PER_SYNC:
+        parser.error(f"range is longer than {MAX_DAYS_PER_SYNC} days; split it")
 
+    try:
+        fetcher = get_fetcher(args.source)
+    except FetchError as exc:
+        sys.exit(f"error: {exc}")
     conn = db.connect(args.db)
-    report = sync(conn, get_fetcher(args.source), args.start, args.end)
+    report = sync(conn, fetcher, args.start, args.end)
     conn.close()
     print(f"fetched {len(report.fetched)} day(s), {report.races_saved} race(s) saved; "
           f"{len(report.empty)} day(s) without data; {report.skipped} day(s) already fetched")
+    if report.failed:
+        print(f"FAILED {len(report.failed)} day(s), will be retried next run:", *report.errors, sep="\n  ")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

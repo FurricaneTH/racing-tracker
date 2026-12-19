@@ -1,0 +1,1064 @@
+[
+  {
+    "race_date": "2026-11-28",
+    "race_id": "CT-2026-11-28-R3",
+    "track_code": "CT",
+    "track_name": "Charles Town",
+    "race_number": 3,
+    "race_name": "West Virginia Futurity",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Seven Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 50000,
+    "win_payout": 11.2,
+    "winner_horse": "Sights On Juba",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Sights On Juba",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "On a Pedestal",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Color Me Juba",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Stettie Hayesen",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Reportittourlawyer",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Run for the Shadow",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "DMR-2026-11-28-R9",
+    "track_code": "DMR",
+    "track_name": "Del Mar",
+    "race_number": 9,
+    "race_name": "Seabiscuit H. (Grade II)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And One Sixteenth Miles",
+    "surface": "Turf",
+    "purse_usd": 200000,
+    "win_payout": 4.6,
+    "winner_horse": "Souper Forces",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Souper Forces",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Silius (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Cabo Spirit",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Namaron (GER)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Astronomer",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "King of Gosford (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Call Sign Seven",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Almendares (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Artislas",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Horco Molle (CHI)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 11,
+        "horse_name": "Lonesome Stew",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "BEL-2026-11-28-R5",
+    "track_code": "BEL",
+    "track_name": "BEL",
+    "race_number": 5,
+    "race_name": "New York Stallion Great White Way S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Seven Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 300000,
+    "win_payout": 6.64,
+    "winner_horse": "Ashcroft Lane",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Ashcroft Lane",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Professor Plum",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Tiz the Name",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Kaz' Special One",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Centrado",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Nystateofmind",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Bankingonit",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Keepmeinny",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "BEL-2026-11-28-R6",
+    "track_code": "BEL",
+    "track_name": "BEL",
+    "race_number": 6,
+    "race_name": "Jockey Club Derby (Grade II)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And Five Sixteenth Miles",
+    "surface": "Turf",
+    "purse_usd": 500000,
+    "win_payout": 32.56,
+    "winner_horse": "Chummers",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Chummers",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Caroline St. Beat",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Venetian Prince (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Maho Bay (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Bull Shoals",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Third Coast",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Quiet Power",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Protect and Defend",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "BEL-2026-11-28-R7",
+    "track_code": "BEL",
+    "track_name": "BEL",
+    "race_number": 7,
+    "race_name": "Jockey Club Oaks (Grade III)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And Five Sixteenth Miles",
+    "surface": "turf",
+    "purse_usd": 500000,
+    "win_payout": 68.18,
+    "winner_horse": "Paula's Choice",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Paula's Choice",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Bless Her",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Mary Goodnight",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Ramayana",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Raiding Party (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Vauntingly (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "War Madam",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Siouxse",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Americathegreat",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Tulip",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 11,
+        "horse_name": "Ati Girl",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "BEL-2026-11-28-R8",
+    "track_code": "BEL",
+    "track_name": "BEL",
+    "race_number": 8,
+    "race_name": "New York Stallion Fifth Avenue S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Seven Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 300000,
+    "win_payout": 4.32,
+    "winner_horse": "Prime Aurora",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Prime Aurora",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Fireinhereyes",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Call Me Rosie",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Gnosis",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Lady Azul",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Bikini Changer",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Gold Control",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Financial Star",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Baby Dancer",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Soul Eclipse",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 11,
+        "horse_name": "Ghost Busta",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "BEL-2026-11-28-R9",
+    "track_code": "BEL",
+    "track_name": "BEL",
+    "race_number": 9,
+    "race_name": "Long Island S. (Grade III)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And Three Eighth Miles",
+    "surface": "Turf",
+    "purse_usd": 250000,
+    "win_payout": 8.12,
+    "winner_horse": "Vronti (GB)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Vronti (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Awesome Czech",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Don't Jinx It",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Stand the Rain",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Ontario",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Onehotmess",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Midnight Concerto",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Kiamba (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "BEL-2026-11-28-R10",
+    "track_code": "BEL",
+    "track_name": "BEL",
+    "race_number": 10,
+    "race_name": "Man o' War S. Presented by Horse Racing Ireland (Grade II)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And One Fourth Miles",
+    "surface": "turf",
+    "purse_usd": 500000,
+    "win_payout": 12.72,
+    "winner_horse": "Miss Justice (GB)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Miss Justice (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Market Timing",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Facteur Cheval (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Persica (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Sounds Like a Plan",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Haatem (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Limited Liability",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "A Bourbon for Toby",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Program Trading (GB)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Thundering",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "CD-2026-11-28-R9",
+    "track_code": "CD",
+    "track_name": "CD",
+    "race_number": 9,
+    "race_name": "Fern Creek S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Six And One Half Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 225000,
+    "win_payout": 5.34,
+    "winner_horse": "Joyful Flight",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Joyful Flight",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Right in Time",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Appeals to Me",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Stress Relief",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Forgive Me",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Glory Run",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Cafe Rose",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Elewene",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "CD-2026-11-28-R10",
+    "track_code": "CD",
+    "track_name": "CD",
+    "race_number": 10,
+    "race_name": "Fasig-Tipton Golden Rod S. (Grade II)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And One Sixteenth Miles",
+    "surface": "Dirt",
+    "purse_usd": 400000,
+    "win_payout": 10.96,
+    "winner_horse": "Spectacular Sam",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Spectacular Sam",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Stand by Me",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Tiger Baby",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Wharfie",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Juana Margarita",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Dazzling",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Tulsi",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "CD-2026-11-28-R11",
+    "track_code": "CD",
+    "track_name": "CD",
+    "race_number": 11,
+    "race_name": "Ed Brown S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Six And One Half Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 225000,
+    "win_payout": 88.94,
+    "winner_horse": "Grand Yaupon",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Grand Yaupon",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Chancery",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "McCoy",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Teacher",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Into Music",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Merit Badge",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Dormie",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Booked",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Title Worthy",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "CD-2026-11-28-R12",
+    "track_code": "CD",
+    "track_name": "CD",
+    "race_number": 12,
+    "race_name": "Kentucky Jockey Club S. (Grade II)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "One And One Sixteenth Miles",
+    "surface": "Dirt",
+    "purse_usd": 400000,
+    "win_payout": 10.84,
+    "winner_horse": "Showa",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Showa",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Fools Rush In",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Real Goodbar",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Monnie",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Full Access",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Staunch",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Braums Run",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Coach Pope",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Asap",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Start the Disco",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "TUP-2026-11-28-R2",
+    "track_code": "TUP",
+    "track_name": "TUP",
+    "race_number": 2,
+    "race_name": "Wayne Brasher Memorial Quarter Horse S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Three Hundred Yards",
+    "surface": "Dirt",
+    "purse_usd": 25000,
+    "win_payout": 21.2,
+    "winner_horse": "Jes Relentless",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Jes Relentless",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Captain Fancy",
+        "horse_registry": "G",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Hes My Sweetheart",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Zeyah",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Jessa Royal Tee",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Whiskey Wes",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Av Hesadashair",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "Four Sweet Kid",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Cd Favorite Lady",
+        "horse_registry": "Q",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Cd Favorite Aj",
+        "horse_registry": "Q",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "TUP-2026-11-28-R5",
+    "track_code": "TUP",
+    "track_name": "TUP",
+    "race_number": 5,
+    "race_name": "Jeff and Jack Coady, Sr. Overnight S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Six Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 30000,
+    "win_payout": 2.6,
+    "winner_horse": "Dontgiveupthefight",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Dontgiveupthefight",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Bangie Go",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Go Go Sadie",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Ima Margarita Girl",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "I'm Telling Mom",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-11-28",
+    "race_id": "FG-2026-11-28-R8",
+    "track_code": "FG",
+    "track_name": "FG",
+    "race_number": 8,
+    "race_name": "Pan Zareta S.",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "results_available": true,
+    "distance": "Five And One Half Furlongs",
+    "surface": "Turf",
+    "purse_usd": 100000,
+    "win_payout": 12.2,
+    "winner_horse": "Itzel",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Itzel",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "She's a Tempest",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Big Trouble",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 4,
+        "horse_name": "Me Governor",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 5,
+        "horse_name": "Strong State",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 6,
+        "horse_name": "Without Cause",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 7,
+        "horse_name": "Sunny's Flame",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 8,
+        "horse_name": "La Foret",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 9,
+        "horse_name": "Insightful Miss",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 10,
+        "horse_name": "Justine",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  }
+]

@@ -1,9 +1,11 @@
 # Sample data (FAKE)
 
-Hand-written test data in a guessed Equibase-like shape. **Not real results.**
-Race names are real (so big-event detection can be tested); horses, jockeys and
-trainers are fictional. When the real Apify output is available, update the
-shape here and in `common/parsing.py` to match it.
+Hand-written test data in the same shape as the real Apify actor output
+(`jungle_synthesizer/equibase-us-horse-racing-scraper`, results mode): one JSON
+list of race records per day, trimmed to the fields `common/parsing.py` reads.
+**Not real results.** Race names are real (so big-event detection can be
+tested); horses are fictional. Real output, trimmed, is in
+`tests/fixtures/equibase_2026-11-28.json`.
 
 Scenarios covered:
 - `2026-04-04.json`: G2 won by *Copper Lantern*, G3, claiming, allowance.

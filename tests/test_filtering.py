@@ -10,7 +10,9 @@ from common.parsing import parse_day
 from filtering import filter_races, score_race
 from filtering.scoring import big_event_label, is_saratoga_season, win_streak
 
-SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
+ROOT = Path(__file__).resolve().parent.parent
+SAMPLE_DIR = ROOT / "sample_data"
+REAL_FIXTURE = ROOT / "tests" / "fixtures" / "equibase_2026-11-28.json"
 
 
 def race(*, day=date(2026, 6, 6), track="CD", number=8, name="Some Stakes",
@@ -43,7 +45,7 @@ def test_g1_always_shown_without_story():
 def test_g2_g3_and_ungraded_hidden_without_story(grade):
     s = score_race(race(grade=grade, payout=5.0))
     assert not s.show
-    assert "Hikâye yok: gizli" in s.reasons
+    assert s.reasons == []
 
 
 @pytest.mark.parametrize("grade", [2, 3, None])
@@ -109,7 +111,13 @@ def test_streak_points_and_visibility():
     s = score_race(race(grade=3, payout=4.0), [win(date(2026, 4, 1)), win(date(2026, 5, 1))])
     assert s.show
     assert s.score == 30 + 2 * 15
-    assert "Seri galibiyet: üst üste 3 (+30)" in s.reasons
+    assert s.reasons == ["Seri galibiyet: üst üste 3"]
+
+
+def test_reasons_are_plain_labels_without_amounts():
+    s = score_race(race(name="Breeders' Cup Classic", grade=1, payout=62.0))
+    assert s.reasons == ["Breeders' Cup", "Büyük sürpriz"]
+    assert not any("$" in r or "+" in r for r in s.reasons)
 
 
 def test_race_without_results_does_not_crash():
@@ -142,3 +150,13 @@ def test_sample_data_expected_outcomes(sample_db):
 
     shown = filter_races(races, history)
     assert [s.race.name for s in shown] == ["Kentucky Derby", "Turf Classic Stakes"]
+
+
+def test_real_data_picks_the_story_races():
+    races = parse_day(json.loads(REAL_FIXTURE.read_text()))
+    shown = filter_races(races, lambda h: [])
+    by_name = {s.race.name: s.reasons for s in shown}
+    assert by_name["Jockey Club Oaks"] == ["Büyük sürpriz"]       # G3, $68.18
+    assert by_name["Jockey Club Derby"] == ["Sürpriz kazanan"]    # G2, $32.56
+    assert by_name["Ed Brown Stakes"] == ["Büyük sürpriz"]        # ungraded, $88.94
+    assert "Seabiscuit Handicap" not in by_name                   # G2, favourite won

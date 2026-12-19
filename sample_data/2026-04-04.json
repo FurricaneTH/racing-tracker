@@ -1,64 +1,114 @@
-{
-  "_note": "FAKE sample data for development",
-  "date": "2026-04-04",
-  "tracks": [
-    {
-      "track_code": "KEE",
-      "track_name": "Keeneland",
-      "races": [
-        {
-          "race_number": 9,
-          "race_name": "Blue Grass Stakes",
-          "race_type": "STK",
-          "grade": "2",
-          "purse": 1250000,
-          "distance": "1 1/8 Miles",
-          "surface": "Dirt",
-          "results": [
-            {"finish_position": 1, "horse_name": "Copper Lantern (KY)", "jockey": "Dale Hollis", "trainer": "Marcy Penn", "odds": 3.1, "win_payout": 8.20},
-            {"finish_position": 2, "horse_name": "Northern Quill (KY)", "jockey": "Ramon Ortiz Vega", "trainer": "Ed Calloway", "odds": 2.4},
-            {"finish_position": 3, "horse_name": "Silent Harbor (FL)", "jockey": "Kenji Arata", "trainer": "Lou Brandt", "odds": 6.0}
-          ]
-        },
-        {
-          "race_number": 8,
-          "race_name": "Madison Stakes",
-          "race_type": "STK",
-          "grade": "3",
-          "purse": 400000,
-          "distance": "7 Furlongs",
-          "surface": "Dirt",
-          "results": [
-            {"finish_position": 1, "horse_name": "Velvet Thunder (KY)", "jockey": "Kenji Arata", "trainer": "Ed Calloway", "odds": 1.8, "win_payout": 5.60},
-            {"finish_position": 2, "horse_name": "Rosie's Ribbon (NY)", "jockey": "Dale Hollis", "trainer": "Marcy Penn", "odds": 4.5}
-          ]
-        },
-        {
-          "race_number": 2,
-          "race_name": null,
-          "race_type": "CLM",
-          "grade": null,
-          "purse": 30000,
-          "distance": "6 Furlongs",
-          "surface": "Dirt",
-          "results": [
-            {"finish_position": 1, "horse_name": "Rusty Gate (KY)", "jockey": "Tom Weller", "trainer": "Gus Farr", "odds": 4.0, "win_payout": 10.00},
-            {"finish_position": 2, "horse_name": "Late Supper (OH)", "jockey": "Ann Doyle", "trainer": "Gus Farr", "odds": 2.2}
-          ]
-        },
-        {
-          "race_number": 5,
-          "race_name": null,
-          "race_type": "ALW",
-          "grade": null,
-          "purse": 95000,
-          "distance": "1 Mile",
-          "surface": "Turf",
-          "results": [
-            {"finish_position": 1, "horse_name": "Paper Kite (IRE)", "jockey": "Ann Doyle", "trainer": "Lou Brandt", "odds": 5.5, "win_payout": 13.00}
-          ]
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "race_date": "2026-04-04",
+    "track_code": "KEE",
+    "track_name": "Keeneland",
+    "race_number": 9,
+    "race_name": "Blue Grass Stakes (Grade II)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "distance": "1 1/8 Miles",
+    "surface": "Dirt",
+    "purse_usd": 1250000,
+    "win_payout": 8.2,
+    "winner_horse": "Copper Lantern (KY)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Copper Lantern (KY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Northern Quill (KY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 3,
+        "horse_name": "Silent Harbor (FL)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-04-04",
+    "track_code": "KEE",
+    "track_name": "Keeneland",
+    "race_number": 8,
+    "race_name": "Madison Stakes (Grade III)",
+    "race_type": "Stakes",
+    "race_cancelled": false,
+    "distance": "7 Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 400000,
+    "win_payout": 5.6,
+    "winner_horse": "Velvet Thunder (KY)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Velvet Thunder (KY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Rosie's Ribbon (NY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-04-04",
+    "track_code": "KEE",
+    "track_name": "Keeneland",
+    "race_number": 2,
+    "race_name": null,
+    "race_type": "Claiming",
+    "race_cancelled": false,
+    "distance": "6 Furlongs",
+    "surface": "Dirt",
+    "purse_usd": 30000,
+    "win_payout": 10.0,
+    "winner_horse": "Rusty Gate (KY)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Rusty Gate (KY)",
+        "horse_registry": "T",
+        "dead_heat": false
+      },
+      {
+        "finish_position": 2,
+        "horse_name": "Late Supper (OH)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  },
+  {
+    "race_date": "2026-04-04",
+    "track_code": "KEE",
+    "track_name": "Keeneland",
+    "race_number": 5,
+    "race_name": null,
+    "race_type": "Allowance",
+    "race_cancelled": false,
+    "distance": "1 Mile",
+    "surface": "Turf",
+    "purse_usd": 95000,
+    "win_payout": 13.0,
+    "winner_horse": "Paper Kite (IRE)",
+    "finish_order_detail": [
+      {
+        "finish_position": 1,
+        "horse_name": "Paper Kite (IRE)",
+        "horse_registry": "T",
+        "dead_heat": false
+      }
+    ]
+  }
+]

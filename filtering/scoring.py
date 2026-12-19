@@ -47,9 +47,9 @@ STREAK_POINTS_PER_EXTRA_WIN = 15
 @dataclass(frozen=True)
 class ScoredRace:
     race: Race
-    score: int
+    score: int  # used for sorting only; not shown
     show: bool
-    reasons: list[str] = field(default_factory=list)  # human-readable, shown in the UI
+    reasons: list[str] = field(default_factory=list)  # story labels shown in the UI, e.g. "Sürpriz kazanan"
 
 
 HistoryLookup = Callable[[Horse], list[tuple[Race, Result]]]
@@ -91,46 +91,33 @@ def win_streak(race: Race, winner_history: Iterable[tuple[Race, Result]]) -> int
 def score_race(race: Race, winner_history: Iterable[tuple[Race, Result]] = ()) -> ScoredRace:
     """Score one race. `winner_history` = all results of the winner (may include this race)."""
     if race.race_class in HIDDEN_CLASSES:
-        return ScoredRace(race, 0, False, [f"{race.race_class.value.capitalize()}: gizli"])
+        return ScoredRace(race, 0, False)
 
-    score = 0
+    # Base points from the class (grade is already visible in the title, so no label).
+    score = GRADE_POINTS[race.grade] if race.grade is not None else UNGRADED_STAKES_POINTS
     reasons: list[str] = []
 
-    def add(points: int, text: str) -> None:
-        nonlocal score
-        score += points
-        reasons.append(f"{text} (+{points})")
-
-    # Base points from the class.
-    if race.grade is not None:
-        add(GRADE_POINTS[race.grade], f"G{race.grade}")
-    else:
-        add(UNGRADED_STAKES_POINTS, "Stakes")
-
     # Story signals.
-    has_story = False
     if label := big_event_label(race):
-        add(BIG_EVENT_POINTS, label)
-        has_story = True
+        score += BIG_EVENT_POINTS
+        reasons.append(label)
     if is_saratoga_season(race):
-        add(SARATOGA_POINTS, "Saratoga sezonu")
-        has_story = True
+        score += SARATOGA_POINTS
+        reasons.append("Saratoga sezonu")
     payout = race.winner.win_payout if race.winner else None
     if payout is not None:
         for minimum, points, label in LONGSHOT_TIERS:
             if payout >= minimum:
-                add(points, f"{label}: ${payout:.2f} ganyan")
-                has_story = True
+                score += points
+                reasons.append(label)
                 break
     streak = win_streak(race, winner_history)
     if streak >= STREAK_MIN:
-        add(STREAK_POINTS_PER_EXTRA_WIN * (streak - 1), f"Seri galibiyet: üst üste {streak}")
-        has_story = True
+        score += STREAK_POINTS_PER_EXTRA_WIN * (streak - 1)
+        reasons.append(f"Seri galibiyet: üst üste {streak}")
 
     # G1 always shows; everything else needs a story.
-    show = race.grade == 1 or has_story
-    if not show:
-        reasons.append("Hikâye yok: gizli")
+    show = race.grade == 1 or bool(reasons)
     return ScoredRace(race, score, show, reasons)
 
 
