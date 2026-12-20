@@ -3,6 +3,7 @@
 
 # Local databases
 *.db
+!racing.db
 *.sqlite3
 
 # Python

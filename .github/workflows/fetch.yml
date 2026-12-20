@@ -1,0 +1,51 @@
+# Scheduled fetch + mail. Times are UTC: 07:00 UTC = 10:00 Turkey time.
+#   Saturday -> Monday..Friday, Sunday -> Saturday, Monday -> Sunday (see sync.py --auto).
+# The database is committed back to the repo so the next run (and `git pull` locally) sees it.
+# Secrets (repo Settings -> Secrets and variables -> Actions):
+#   APIFY_TOKEN, MAIL_FROM, GMAIL_APP_PASSWORD, MAIL_TO
+name: Fetch races and mail
+
+on:
+  schedule:
+    - cron: "0 7 * * 6,0,1"
+  workflow_dispatch: {}   # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: pip install "apify-client>=1.8" "python-dotenv>=1.0"
+
+      - name: Fetch missing days and mail the featured races
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python sync.py --auto --source equibase --mail
+
+      - name: Save the database
+        if: always()   # keep the days that did succeed even if the run reported a failure
+        run: |
+          git add racing.db
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update race database"
+          git pull --rebase
+          git push
