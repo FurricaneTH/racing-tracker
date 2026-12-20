@@ -3,6 +3,7 @@
     python sync.py --start 2026-11-28 --end 2026-11-29 --source equibase   # real data (paid)
     python sync.py --start 2026-04-01 --end 2026-05-31                     # fake sample data
     python sync.py --auto --source equibase   # scheduled run: missing days of the last week
+    python sync.py --auto --source equibase --mail   # ... and mail the featured races (.env)
 
 Only dates absent from fetch_log are fetched, so re-running costs nothing.
 Consecutive missing dates are fetched in one call (one paid actor run).
@@ -103,6 +104,23 @@ def sync(
     return report
 
 
+def mail_report(conn: sqlite3.Connection, report: SyncReport) -> None:
+    """Mail the featured races of the days fetched in this run; problems go to the sender only."""
+    from common.watchlist import load_watchlist
+    from notify import MailConfig, build_digest, build_problem_mail, send
+    from ui.view import load_featured
+
+    config = MailConfig.from_env()
+    done = sorted(report.fetched + report.empty)
+    if done:
+        start, end = done[0], done[-1]
+        send(build_digest(load_featured(conn, start, end, load_watchlist()), start, end), config)
+        print(f"mail sent to {len(config.recipients)} recipient(s) for {start}..{end}")
+    if problem := build_problem_mail(report.errors, report.free_rows_left):
+        send(problem, config, to=(config.sender,))
+        print("problem mail sent to the sender")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--start", type=date.fromisoformat)
@@ -111,6 +129,7 @@ def main() -> None:
                         help=f"fetch missing days of the last {AUTO_LOOKBACK_DAYS} days up to yesterday")
     parser.add_argument("--source", default="sample", help="sample (free, fake) or equibase (paid)")
     parser.add_argument("--db", type=Path, default=db.DEFAULT_DB_PATH)
+    parser.add_argument("--mail", action="store_true", help="mail the featured races (settings in .env)")
     args = parser.parse_args()
     if args.auto:
         if args.start or args.end:
@@ -128,8 +147,12 @@ def main() -> None:
     except FetchError as exc:
         sys.exit(f"error: {exc}")
     conn = db.connect(args.db)
-    report = sync(conn, fetcher, args.start, args.end)
-    conn.close()
+    try:
+        report = sync(conn, fetcher, args.start, args.end)
+        if args.mail:
+            mail_report(conn, report)
+    finally:
+        conn.close()
     print(f"fetched {len(report.fetched)} day(s), {report.races_saved} race(s) saved; "
           f"{len(report.empty)} day(s) without data; {report.skipped} day(s) already fetched")
     if report.free_rows_left is not None:
