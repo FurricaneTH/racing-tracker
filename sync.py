@@ -105,7 +105,8 @@ def sync(
 
 
 def mail_report(conn: sqlite3.Connection, report: SyncReport) -> None:
-    """Mail the featured races of the days fetched in this run; problems go to the sender only."""
+    """Mail the featured races of the days fetched in this run to the recipients and the sender;
+    problems go to the sender only."""
     from common.watchlist import load_watchlist
     from notify import MailConfig, build_digest, build_problem_mail, send
     from ui.view import load_featured
@@ -114,8 +115,10 @@ def mail_report(conn: sqlite3.Connection, report: SyncReport) -> None:
     done = sorted(report.fetched + report.empty)
     if done:
         start, end = done[0], done[-1]
-        send(build_digest(load_featured(conn, start, end, load_watchlist()), start, end), config)
-        print(f"mail sent to {len(config.recipients)} recipient(s) for {start}..{end}")
+        # The sender gets a copy too, to see exactly what the recipients got.
+        to = tuple(dict.fromkeys((*config.recipients, config.sender)))
+        send(build_digest(load_featured(conn, start, end, load_watchlist()), start, end), config, to=to)
+        print(f"mail sent to {len(to)} address(es) for {start}..{end}")
     if problem := build_problem_mail(report.errors, report.free_rows_left):
         send(problem, config, to=(config.sender,))
         print("problem mail sent to the sender")

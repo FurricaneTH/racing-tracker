@@ -103,7 +103,7 @@ def test_send_failure_becomes_mail_error():
         send(build_digest([], DAY, DAY), CONFIG, smtp_factory=Broken)
 
 
-def test_mail_report_digest_to_recipients_problems_to_sender(monkeypatch):
+def test_mail_report_digest_to_recipients_and_sender_problems_to_sender(monkeypatch):
     sent = []
     monkeypatch.setattr("notify.MailConfig.from_env", classmethod(lambda cls: CONFIG))
     monkeypatch.setattr("notify.send", lambda msg, config, to=None: sent.append((msg["Subject"], to)))
@@ -114,7 +114,8 @@ def test_mail_report_digest_to_recipients_problems_to_sender(monkeypatch):
     mail_report(conn, SyncReport(fetched=[DAY], empty=[date(2026, 11, 27)]))
     assert len(sent) == 1
     subject, to = sent[0]
-    assert subject.endswith("öne çıkan yarış · 27 Kasım 2026 – 28 Kasım 2026") and to is None
+    assert subject.endswith("öne çıkan yarış · 27 Kasım 2026 – 28 Kasım 2026")
+    assert to == (*CONFIG.recipients, CONFIG.sender)
 
     sent.clear()
     mail_report(conn, SyncReport(failed=[DAY], errors=["boom"]))
