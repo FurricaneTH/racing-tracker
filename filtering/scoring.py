@@ -10,11 +10,20 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 from common.models import Horse, Race, RaceClass, Result
+from common.names import normalize_horse_name
 
 # --- tunable rules ---------------------------------------------------------------------------
 
 GRADE_POINTS = {1: 100, 2: 50, 3: 30}
 UNGRADED_STAKES_POINTS = 10
+
+# Which races are shown (user decision 2026-12-20):
+ALWAYS_SHOWN_GRADES = {1, 2}       # G1 and G2: always
+SURPRISE_ONLY_GRADES = {3}         # G3: only with a surprise winner (see LONGSHOT_TIERS)
+# Ungraded stakes: never. A race with a watched horse: always.
+
+WATCHED_POINTS = 60
+WATCHED_LABEL = "Takip ettiğin at"
 
 # Classes that are never shown.
 HIDDEN_CLASSES = {RaceClass.CLAIMING, RaceClass.ALLOWANCE, RaceClass.MAIDEN, RaceClass.UNKNOWN}
@@ -88,14 +97,27 @@ def win_streak(race: Race, winner_history: Iterable[tuple[Race, Result]]) -> int
 # --- scoring ---------------------------------------------------------------------------------
 
 
-def score_race(race: Race, winner_history: Iterable[tuple[Race, Result]] = ()) -> ScoredRace:
-    """Score one race. `winner_history` = all results of the winner (may include this race)."""
-    if race.race_class in HIDDEN_CLASSES:
+def watched_runners(race: Race, watched: Iterable[str]) -> list[str]:
+    """Names (as written in the race) of runners whose normalized name is in `watched`."""
+    keys = {normalize_horse_name(name) for name in watched}
+    return [r.horse.name for r in race.results if r.horse.normalized_name in keys]
+
+
+def score_race(
+    race: Race, winner_history: Iterable[tuple[Race, Result]] = (), watched: Iterable[str] = ()
+) -> ScoredRace:
+    """Score one race. `winner_history` = all results of the winner (may include this race);
+    `watched` = horse names from the watchlist (any spelling)."""
+    is_watched = bool(watched_runners(race, watched))
+    if race.race_class in HIDDEN_CLASSES and not is_watched:
         return ScoredRace(race, 0, False)
 
     # Base points from the class (grade is already visible in the title, so no label).
-    score = GRADE_POINTS[race.grade] if race.grade is not None else UNGRADED_STAKES_POINTS
+    score = GRADE_POINTS.get(race.grade, UNGRADED_STAKES_POINTS)
     reasons: list[str] = []
+    if is_watched:
+        score += WATCHED_POINTS
+        reasons.append(WATCHED_LABEL)
 
     # Story signals.
     if label := big_event_label(race):
@@ -105,30 +127,40 @@ def score_race(race: Race, winner_history: Iterable[tuple[Race, Result]] = ()) -
         score += SARATOGA_POINTS
         reasons.append("Saratoga sezonu")
     payout = race.winner.win_payout if race.winner else None
+    surprise = False
     if payout is not None:
         for minimum, points, label in LONGSHOT_TIERS:
             if payout >= minimum:
                 score += points
                 reasons.append(label)
+                surprise = True
                 break
     streak = win_streak(race, winner_history)
     if streak >= STREAK_MIN:
         score += STREAK_POINTS_PER_EXTRA_WIN * (streak - 1)
         reasons.append(f"Seri galibiyet: üst üste {streak}")
 
-    # G1 always shows; everything else needs a story.
-    show = race.grade == 1 or bool(reasons)
+    show = (
+        is_watched
+        or race.grade in ALWAYS_SHOWN_GRADES
+        or (race.grade in SURPRISE_ONLY_GRADES and surprise)
+    )
     return ScoredRace(race, score, show, reasons)
 
 
 def filter_races(
-    races: Iterable[Race], history_for: HistoryLookup, *, include_hidden: bool = False
+    races: Iterable[Race],
+    history_for: HistoryLookup,
+    *,
+    watched: Iterable[str] = (),
+    include_hidden: bool = False,
 ) -> list[ScoredRace]:
     """Score races, drop hidden ones (unless include_hidden) and sort best first."""
+    watched = list(watched)
     scored = []
     for race in races:
         history = history_for(race.winner.horse) if race.winner else []
-        scored.append(score_race(race, history))
+        scored.append(score_race(race, history, watched))
     if not include_hidden:
         scored = [s for s in scored if s.show]
     return sorted(scored, key=lambda s: (-s.score, s.race.race_date, s.race.race_id))

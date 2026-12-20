@@ -8,7 +8,7 @@ import database as db
 from common.models import Horse, Race, RaceClass, Result
 from common.parsing import parse_day
 from filtering import filter_races, score_race
-from filtering.scoring import big_event_label, is_saratoga_season, win_streak
+from filtering.scoring import big_event_label, is_saratoga_season, watched_runners, win_streak
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLE_DIR = ROOT / "sample_data"
@@ -41,16 +41,51 @@ def test_g1_always_shown_without_story():
     assert s.show and s.score == 100
 
 
-@pytest.mark.parametrize("grade", [2, 3, None])
-def test_g2_g3_and_ungraded_hidden_without_story(grade):
-    s = score_race(race(grade=grade, payout=5.0))
-    assert not s.show
-    assert s.reasons == []
+def test_g2_always_shown_without_story():
+    s = score_race(race(grade=2, payout=5.0))
+    assert s.show and s.reasons == []
 
 
-@pytest.mark.parametrize("grade", [2, 3, None])
-def test_g2_g3_and_ungraded_shown_with_longshot(grade):
-    assert score_race(race(grade=grade, payout=25.0)).show
+def test_g3_shown_only_with_surprise_winner():
+    assert not score_race(race(grade=3, payout=19.0)).show
+    assert score_race(race(grade=3, payout=20.0)).show
+
+
+@pytest.mark.parametrize("payout", [5.0, 25.0, 120.0])
+def test_ungraded_stakes_never_shown(payout):
+    assert not score_race(race(grade=None, payout=payout)).show
+
+
+def test_g3_streak_or_saratoga_alone_is_not_enough():
+    streak = [win(date(2026, 4, 1)), win(date(2026, 5, 1))]
+    assert not score_race(race(grade=3, payout=4.0), streak).show
+    assert not score_race(race(grade=3, payout=4.0, track="SAR", day=date(2026, 8, 1))).show
+
+
+# --- watchlist -------------------------------------------------------------------
+
+def two_horse_race(**kw):
+    r = race(**kw)
+    runner_up = Result(position=2, horse=Horse("The Puma (KY)"))
+    return Race(race_date=r.race_date, track_code=r.track_code, track_name=r.track_name,
+                race_number=r.race_number, name=r.name, race_class=r.race_class, grade=r.grade,
+                results=r.results + (runner_up,))
+
+
+def test_watched_runner_matches_any_spelling():
+    assert watched_runners(two_horse_race(), ["the puma"]) == ["The Puma (KY)"]
+    assert watched_runners(two_horse_race(), ["Sovereignty"]) == []
+
+
+@pytest.mark.parametrize("grade", [None, 3])
+def test_watched_horse_always_shown_even_when_it_loses(grade):
+    s = score_race(two_horse_race(grade=grade, payout=4.0), watched=["The Puma"])
+    assert s.show
+    assert s.reasons == ["Takip ettiğin at"]
+
+
+def test_watched_horse_shown_even_in_hidden_class():
+    assert score_race(two_horse_race(cls=RaceClass.ALLOWANCE), watched=["The Puma"]).show
 
 
 # --- story signals --------------------------------------------------------------
@@ -107,10 +142,10 @@ def test_win_streak_zero_without_winner():
     assert win_streak(race(winner=None), []) == 0
 
 
-def test_streak_points_and_visibility():
-    s = score_race(race(grade=3, payout=4.0), [win(date(2026, 4, 1)), win(date(2026, 5, 1))])
+def test_streak_points_and_label():
+    s = score_race(race(grade=2, payout=4.0), [win(date(2026, 4, 1)), win(date(2026, 5, 1))])
     assert s.show
-    assert s.score == 30 + 2 * 15
+    assert s.score == 50 + 2 * 15
     assert s.reasons == ["Seri galibiyet: üst üste 3"]
 
 
@@ -145,11 +180,17 @@ def test_sample_data_expected_outcomes(sample_db):
     assert derby.show and derby.score == 100 + 40 + 15  # G1 + big event + 2-race streak
     turf = all_scored["Turf Classic Stakes"]
     assert turf.show and turf.score == 100 + 35  # G1 + $62 payout
-    for hidden in ("Blue Grass Stakes", "Madison Stakes", "Spring Fling Stakes"):
+    assert all_scored["Blue Grass Stakes"].show  # G2
+    for hidden in ("Madison Stakes", "Spring Fling Stakes"):  # G3 favourite, ungraded
         assert not all_scored[hidden].show, hidden
 
     shown = filter_races(races, history)
-    assert [s.race.name for s in shown] == ["Kentucky Derby", "Turf Classic Stakes"]
+    assert [s.race.name for s in shown] == ["Kentucky Derby", "Turf Classic Stakes", "Blue Grass Stakes"]
+
+    # A watched horse makes its race visible and is labelled.
+    watched = filter_races(races, history, watched=["Copper Lantern"])
+    blue_grass = next(s for s in watched if s.race.name == "Blue Grass Stakes")
+    assert blue_grass.reasons[0] == "Takip ettiğin at"
 
 
 def test_real_data_picks_the_story_races():
@@ -158,5 +199,6 @@ def test_real_data_picks_the_story_races():
     by_name = {s.race.name: s.reasons for s in shown}
     assert by_name["Jockey Club Oaks"] == ["Büyük sürpriz"]       # G3, $68.18
     assert by_name["Jockey Club Derby"] == ["Sürpriz kazanan"]    # G2, $32.56
-    assert by_name["Ed Brown Stakes"] == ["Büyük sürpriz"]        # ungraded, $88.94
-    assert "Seabiscuit Handicap" not in by_name                   # G2, favourite won
+    assert by_name["Seabiscuit Handicap"] == []                   # G2, favourite won: still shown
+    assert "Long Island Stakes" not in by_name                    # G3, favourite won
+    assert "Ed Brown Stakes" not in by_name                       # ungraded, even at $88.94

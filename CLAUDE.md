@@ -14,10 +14,11 @@ Amaç tüm sonuçları listelemek değil, **filtrelemek**.
 ABD'de neredeyse her gün birçok hipodromda yüzlerce yarış koşulur; çoğu ilgisizdir.
 Yarış sınıfları (aşağıdan yukarıya): Claiming → Allowance → Stakes → Graded Stakes (G3 < G2 < G1).
 
-İlk filtre kuralları:
-- **G1** yarışlar her zaman gösterilir.
-- **G2 / G3** yarışlar, öne çıkan bir hikâye varsa gösterilir.
-- Claiming / Allowance yarışlar gizlenir.
+Filtre kuralları (2026-12-20'de güncellendi):
+- **G1** ve **G2** yarışlar her zaman gösterilir.
+- **G3** yarışlar sadece sürpriz kazanan varsa (ganyan ≥ $20) gösterilir.
+- Grade'siz Stakes, Claiming, Allowance ve Maiden yarışlar gizlenir.
+- **Takip listesindeki** (`watchlist.txt`) bir atın koştuğu yarış, kazansın kazanmasın her zaman gösterilir.
 - Büyük organizasyonlar öne çıkarılır: Kentucky Derby, Preakness, Belmont (Triple Crown), Breeders' Cup, Saratoga sezonu vb.
 - **Hikâye sinyalleri** (puanı artırır): sürpriz kazanan (yüksek ganyan), seri galibiyet, atın haberlerde veya liderlik listelerinde geçmesi.
 - **Yaklaşan büyük yarışlar** da gösterilmeli; tişört yarıştan *önce* listelenmeli.
@@ -73,4 +74,6 @@ Stack'i kesinleştirmeden önce kullanıcıyla konuş.
 - 2026-12-20: Ücret ayrılan belleğe göre ($0.10/GB, actor min 1 GB). Test (5 Aralık, 15 büyük hipodrom `trackCodes`, 1 GB): başarılı, $0.108, ama bellek tam 1024 MB'a dayandı. Çok günlük aralıklar için 2 GB'ta kalınacak. Test yarışları DB'ye kaydedildi ama gün `fetch_log`'a işaretlenmedi (sadece büyük hipodromlar çekildi).
 - 2026-12-20: Öneri (kullanıcı henüz onaylamadı): haftada 2 kez çok günlük çekim, ~15 büyük hipodrom, 2 GB (~$2/ay). Bedeli küçük hipodromlardaki sürpriz hikâyelerinin kaçması.
 - 2026-12-20: Cigar Mile 2026'da G2; G1 "(Grade I)" formatı hâlâ gerçek veride görülmedi.
-- **Sıradaki adım:** Takip listesini yazmak; ardından haftalık otomatik çekim (cron/GitHub Actions), geçmiş veriyi doldurmak (~$0.45–0.60, onayla), yaklaşan büyük yarışlar ve BloodHorse katmanı.
+- 2026-12-20: Kullanıcı kararları: filtre = G1 + G2 her zaman, G3 sadece sürprizse, grade'siz gizli, takip listesi her zaman. Çekim haftada 3 kez, 15 büyük hipodrom (`trackCodes`), 2 GB: Cumartesi 10:00 TR (Pzt–Cuma), Pazar 10:00 (Cumartesi), Pazartesi 10:00 (Pazar); tahmini ~$2.6/ay. GitHub Actions'ta çalışacak. Her çekimden sonra filtrelenmiş yarışlar kullanıcının ablasına mail olarak gidecek (Gmail, adresler `.env`/GitHub secret'ta). 29 Aralık Tokyo Daishoten (Forever Young, Japonya; Equibase'de yok) sonucu elle eklenecek.
+- 2026-12-20: Takip listesi yazıldı: `watchlist.txt` + `common/watchlist.py`; sitede "Takip ettiğim atlar" bölümü (son yarış veya "Henüz yarış verisi yok").
+- **Sıradaki adım:** 15 hipodrom filtresi + çekim günleri (`sync.py`), mail gönderimi, GitHub Actions; ardından elle eklenen sonuçlar (29 Aralık), yaklaşan büyük yarışlar ve BloodHorse katmanı.

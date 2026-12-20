@@ -64,9 +64,31 @@ def test_app_shows_only_featured_and_no_betting_details(real_db):
     assert "Jockey Club Oaks · G3" in text
     assert "Kazanan: Paula's Choice" in text
     assert "Fotoğraflara bak" in text
-    assert "Seabiscuit" not in text  # no story -> hidden
+    assert "Seabiscuit Handicap · G2" in text   # G2: always shown
+    assert "Long Island" not in text            # G3 without a surprise
+    assert "Ed Brown" not in text               # ungraded
     for banned in ("Jokey", "Antrenör", "Ganyan", "Oran", "$"):
         assert banned not in text, banned
+
+
+def test_app_watchlist_section(real_db, tmp_path, monkeypatch):
+    wl = tmp_path / "watchlist.txt"
+    wl.write_text("# comment\nPaula's Choice\n\nNobody Here\n")
+    monkeypatch.setenv("RACING_WATCHLIST", str(wl))
+    at = AppTest.from_file(APP).run()
+    assert not at.exception
+    text = _markdown(at)
+    assert "Takip ettiğim atlar" in "\n".join(h.value for h in at.subheader)
+    assert "**Paula's Choice** · Son yarış: Jockey Club Oaks · G3 · 28 Kasım 2026 · Belmont Park · 1." in text
+    assert "**Nobody Here** · Henüz yarış verisi yok." in text
+
+
+def test_app_watched_loser_is_shown(real_db, tmp_path, monkeypatch):
+    wl = tmp_path / "watchlist.txt"
+    wl.write_text("Mary Goodnight\n")   # 3rd in the Jockey Club Oaks
+    monkeypatch.setenv("RACING_WATCHLIST", str(wl))
+    at = AppTest.from_file(APP).run()
+    assert "Takip ettiğin at" in _markdown(at)
 
 
 def test_app_day_without_races(real_db):

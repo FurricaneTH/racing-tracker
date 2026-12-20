@@ -12,13 +12,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # project root,
 import streamlit as st
 
 import database as db
+from common.watchlist import DEFAULT_WATCHLIST_PATH, load_watchlist
 from filtering import ScoredRace
-from ui.view import (load_featured, other_horses, photo_search_url, race_subtitle, race_title,
-                     range_label, week_range)
+from ui.view import (last_race_text, last_races, load_featured, other_horses, photo_search_url,
+                     race_subtitle, race_title, range_label, week_range)
 
 DB_PATH = Path(os.environ.get("RACING_DB", db.DEFAULT_DB_PATH))
 
 st.set_page_config(page_title="Horse Racing Tracker", page_icon="🏇", layout="centered")
+
+
+def render_watchlist(conn, names: list[str]) -> None:
+    st.subheader("👀 Takip ettiğim atlar")
+    if not names:
+        st.caption("Takip listesi boş (watchlist.txt).")
+    for name, race, result in last_races(conn, names):
+        detail = last_race_text(race, result) if race else "Henüz yarış verisi yok."
+        st.markdown(f"**{name}** · {detail}")
 
 
 def render_race(item: ScoredRace) -> None:
@@ -53,10 +63,14 @@ try:
     start, end = week_range(day) if mode == "Hafta" else (day, day)
     st.caption(range_label(start, end))
 
-    featured = load_featured(conn, start, end)
+    watched = load_watchlist(os.environ.get("RACING_WATCHLIST") or DEFAULT_WATCHLIST_PATH)
+    featured = load_featured(conn, start, end, watched)
     if not featured:
         st.info("Bu tarihlerde öne çıkan yarış yok.")
     for item in featured:
         render_race(item)
+
+    st.divider()
+    render_watchlist(conn, watched)
 finally:
     conn.close()

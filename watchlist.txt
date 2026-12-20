@@ -1,0 +1,6 @@
+# Takip edilen atlar: her satıra bir at adı. "#" ile başlayan satırlar yok sayılır.
+# Bu atların koştuğu yarışlar her zaman gösterilir.
+Golden Tempo
+Sovereignty
+The Puma
+Forever Young

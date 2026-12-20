@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from urllib.parse import quote_plus
 
 import database as db
-from common.models import Race
+from common.models import Horse, Race, Result
 from filtering import ScoredRace, filter_races
 
 MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
@@ -20,10 +20,26 @@ def week_range(day: date) -> tuple[date, date]:
     return start, start + timedelta(days=6)
 
 
-def load_featured(conn: sqlite3.Connection, start: date, end: date) -> list[ScoredRace]:
+def load_featured(
+    conn: sqlite3.Connection, start: date, end: date, watched: list[str] = ()
+) -> list[ScoredRace]:
     """Races in [start, end] worth showing, best first."""
     races = db.get_races(conn, start, end)
-    return filter_races(races, lambda h: db.get_horse_results(conn, h))
+    return filter_races(races, lambda h: db.get_horse_results(conn, h), watched=watched)
+
+
+def last_races(conn: sqlite3.Connection, names: list[str]) -> list[tuple[str, Race | None, Result | None]]:
+    """For each watched horse: (name, its latest race, its result there) or (name, None, None)."""
+    out = []
+    for name in names:
+        history = db.get_horse_results(conn, Horse(name))
+        out.append((name, *history[-1]) if history else (name, None, None))
+    return out
+
+
+def last_race_text(race: Race, result: Result) -> str:
+    """'Son yarış: Pegasus World Cup · G1 · 30 Ocak 2027 · Gulfstream Park · 1.'"""
+    return f"Son yarış: {race_title(race)} · {race_subtitle(race)} · {result.position}."
 
 
 def tr_date(day: date) -> str:
