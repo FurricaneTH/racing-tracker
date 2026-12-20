@@ -2,6 +2,7 @@
 
     python sync.py --start 2026-11-28 --end 2026-11-29 --source equibase   # real data (paid)
     python sync.py --start 2026-04-01 --end 2026-05-31                     # fake sample data
+    python sync.py --auto --source equibase   # scheduled run: missing days of the last week
 
 Only dates absent from fetch_log are fetched, so re-running costs nothing.
 Consecutive missing dates are fetched in one call (one paid actor run).
@@ -24,6 +25,9 @@ from fetcher import Fetcher, FetchError, get_fetcher
 
 RAW_DIR = Path(__file__).resolve().parent / "raw_data"
 MAX_DAYS_PER_SYNC = 31  # guard against an accidental expensive range
+# --auto looks this many days back (ending yesterday). On the Sat/Sun/Mon schedule only the
+# days since the last run are missing; a failed run is caught up by the next one.
+AUTO_LOOKBACK_DAYS = 7
 
 
 @dataclass
@@ -34,6 +38,13 @@ class SyncReport:
     errors: list[str] = field(default_factory=list)
     skipped: int = 0  # already in fetch_log
     races_saved: int = 0
+    free_rows_left: int | None = None  # Apify free-plan rows left, when known
+
+
+def auto_range(today: date) -> tuple[date, date]:
+    """The last AUTO_LOOKBACK_DAYS days, ending yesterday (today's results are not final)."""
+    end = today - timedelta(days=1)
+    return end - timedelta(days=AUTO_LOOKBACK_DAYS - 1), end
 
 
 def contiguous_ranges(days: list[date]) -> list[tuple[date, date]]:
@@ -88,16 +99,25 @@ def sync(
                 report.empty.append(day)
             if day < today:
                 db.mark_fetched(conn, fetcher.source, day)
+    report.free_rows_left = getattr(fetcher, "free_rows_left", None)
     return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--start", type=date.fromisoformat, required=True)
-    parser.add_argument("--end", type=date.fromisoformat, required=True)
+    parser.add_argument("--start", type=date.fromisoformat)
+    parser.add_argument("--end", type=date.fromisoformat)
+    parser.add_argument("--auto", action="store_true",
+                        help=f"fetch missing days of the last {AUTO_LOOKBACK_DAYS} days up to yesterday")
     parser.add_argument("--source", default="sample", help="sample (free, fake) or equibase (paid)")
     parser.add_argument("--db", type=Path, default=db.DEFAULT_DB_PATH)
     args = parser.parse_args()
+    if args.auto:
+        if args.start or args.end:
+            parser.error("--auto cannot be combined with --start/--end")
+        args.start, args.end = auto_range(date.today())
+    elif not (args.start and args.end):
+        parser.error("give --start and --end, or --auto")
     if args.end < args.start:
         parser.error("--end is before --start")
     if (args.end - args.start).days + 1 > MAX_DAYS_PER_SYNC:
@@ -112,6 +132,8 @@ def main() -> None:
     conn.close()
     print(f"fetched {len(report.fetched)} day(s), {report.races_saved} race(s) saved; "
           f"{len(report.empty)} day(s) without data; {report.skipped} day(s) already fetched")
+    if report.free_rows_left is not None:
+        print(f"Apify free-plan rows left: {report.free_rows_left}")
     if report.failed:
         print(f"FAILED {len(report.failed)} day(s), will be retried next run:", *report.errors, sep="\n  ")
         sys.exit(1)

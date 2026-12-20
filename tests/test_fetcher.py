@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 
 from fetcher import FetchError, SampleFetcher, get_fetcher
-from fetcher.apify import ACTOR_ID, ApifyFetcher
+from fetcher.apify import ACTOR_ID, MAJOR_TRACKS, ApifyFetcher
 
 
 def test_sample_fetcher_returns_days_with_data():
@@ -62,7 +62,7 @@ def test_apify_fetcher_groups_by_day_and_sends_safe_input():
     assert actor_id == ACTOR_ID
     assert kwargs["run_input"] == {
         "dateFrom": "2026-11-28", "dateTo": "2026-11-30", "dataMode": "results",
-        "raceTypes": ["stakes"], "maxItems": 50,
+        "raceTypes": ["stakes"], "trackCodes": list(MAJOR_TRACKS), "maxItems": 50,
     }
     assert kwargs["max_total_charge_usd"] == Decimal("0.25")
     assert kwargs["max_items"] == 50
@@ -91,3 +91,36 @@ def test_apify_fetcher_needs_token(monkeypatch):
     monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: False)
     with pytest.raises(FetchError, match="APIFY_TOKEN"):
         ApifyFetcher()
+
+
+# --- major tracks and the free-plan row cap -------------------------------------
+
+def test_major_tracks_cover_the_big_meets():
+    assert len(MAJOR_TRACKS) == 15
+    for code in ("SAR", "BEL", "AQU", "CD", "KEE", "SA", "DMR", "GP", "FG", "OP"):
+        assert code in MAJOR_TRACKS
+
+
+def _notice(used, returned):
+    return (f"Free plan limit \u2014 you have used {used} of your 1000 free rows for this Actor, "
+            f"so this run returned {returned} instead of the 1000 you requested.")
+
+
+def test_free_rows_left_is_tracked():
+    items = [dict(_item("2026-11-28", n), free_tier_notice=_notice(42, 958)) for n in range(3)]
+    fetcher = ApifyFetcher(FakeClient(items=items))
+    fetcher.fetch_range(date(2026, 11, 28), date(2026, 11, 28))
+    assert fetcher.free_rows_left == 1000 - 42 - 3
+
+
+def test_free_row_cap_reached_raises():
+    items = [dict(_item("2026-11-28", n), free_tier_notice=_notice(998, 2)) for n in range(2)]
+    with pytest.raises(FetchError, match="row limit"):
+        ApifyFetcher(FakeClient(items=items)).fetch_range(date(2026, 11, 28), date(2026, 11, 28))
+
+
+def test_nothing_back_for_a_range_with_a_saturday_raises():
+    fetcher = ApifyFetcher(FakeClient(items=[]))
+    with pytest.raises(FetchError, match="Saturday"):
+        fetcher.fetch_range(date(2026, 11, 23), date(2026, 11, 28))  # Mon..Sat
+    assert fetcher.fetch_range(date(2026, 11, 30), date(2026, 12, 2)) == {}  # Mon..Wed: fine

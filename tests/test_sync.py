@@ -4,7 +4,7 @@ import pytest
 
 import database as db
 from fetcher import FetchError, SampleFetcher
-from sync import contiguous_ranges, sync
+from sync import AUTO_LOOKBACK_DAYS, auto_range, contiguous_ranges, sync
 
 TODAY = date(2026, 12, 19)
 
@@ -71,3 +71,32 @@ def test_contiguous_ranges():
     d = lambda n: date(2026, 5, n)
     assert contiguous_ranges([d(1), d(2), d(3), d(5), d(6), d(9)]) == [(d(1), d(3)), (d(5), d(6)), (d(9), d(9))]
     assert contiguous_ranges([]) == []
+
+
+@pytest.mark.parametrize("today, expected", [
+    (date(2026, 12, 26), (date(2026, 12, 19), date(2026, 12, 25))),  # Saturday run
+    (date(2026, 12, 27), (date(2026, 12, 20), date(2026, 12, 26))),  # Sunday run
+])
+def test_auto_range_is_last_week_ending_yesterday(today, expected):
+    assert auto_range(today) == expected
+    assert (expected[1] - expected[0]).days + 1 == AUTO_LOOKBACK_DAYS
+
+
+def test_schedule_fetches_each_day_once(conn):
+    """Sat run gets Mon-Fri, Sun run gets Sat, Mon run gets Sun: one call each, no overlap."""
+    class Recorder:
+        source = "rec"
+        def __init__(self): self.calls = []
+        def fetch_range(self, start, end):
+            self.calls.append((start, end))
+            return {}
+    fetcher = Recorder()
+    for d in range(1, 8):  # backfill the week before so only the new week is missing
+        db.mark_fetched(conn, "rec", date(2026, 12, 13 + d))
+    for today in (date(2026, 12, 26), date(2026, 12, 27), date(2026, 12, 28)):
+        sync(conn, fetcher, *auto_range(today), today=today, raw_dir=None)
+    assert fetcher.calls == [
+        (date(2026, 12, 21), date(2026, 12, 25)),
+        (date(2026, 12, 26), date(2026, 12, 26)),
+        (date(2026, 12, 27), date(2026, 12, 27)),
+    ]
