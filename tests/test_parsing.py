@@ -93,6 +93,8 @@ def test_real_names_and_grades(real_races):
         ("Man o' War S. Presented by X (Grade II)", ("Man o' War Stakes Presented by X", 2)),
         ("Belmont S. Presented by Y", ("Belmont Stakes Presented by Y", None)),
         ("West Virginia Futurity", ("West Virginia Futurity", None)),
+        ("H. Allen Jerkens H.", ("H. Allen Jerkens Handicap", None)),
+        ("Joseph H. Smith S. (Grade III)", ("Joseph H. Smith Stakes", 3)),
         (None, (None, None)),
         ("", (None, None)),
     ],

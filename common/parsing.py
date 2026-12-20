@@ -30,10 +30,12 @@ TRACK_NAMES = {
 # "(Grade I)", "(Grade III)", "(G2)" ... inside the race name.
 _GRADE_RE = re.compile(r"\s*\((?:grade\s*|g)(iii|ii|i|[123])\)", re.IGNORECASE)
 _ROMAN = {"i": 1, "ii": 2, "iii": 3, "1": 1, "2": 2, "3": 3}
-# Equibase abbreviates "Stakes" / "Handicap" as "S." / "H.".
+# Equibase abbreviates "Stakes" / "Handicap" as "S." / "H.". Only expanded at the end of the
+# name or before "Presented by", so a person's initial ("H. Allen Jerkens H.") is kept.
+_ABBR_END = r"(?=\s*$|\s+Presented\b)"
 _ABBREVIATIONS = [
-    (re.compile(r"\bS\.(?=\s|$)"), "Stakes"),
-    (re.compile(r"\bH\.(?=\s|$)"), "Handicap"),
+    (re.compile(r"\bS\." + _ABBR_END), "Stakes"),
+    (re.compile(r"\bH\." + _ABBR_END), "Handicap"),
 ]
 
 
