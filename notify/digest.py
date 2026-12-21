@@ -53,7 +53,8 @@ def build_digest(featured: list[ScoredRace], start: date, end: date) -> EmailMes
     msg["Subject"] = _subject(start, end, len(featured))
     intro = f"{range_label(start, end)} arasındaki öne çıkan yarışlar:"
     if not featured:
-        msg.set_content(f"{range_label(start, end)} arasında öne çıkan yarış yok.")
+        msg.set_content(f"{range_label(start, end)} arasındaki yarışlar incelendi; kayda değer yarış yok.\n"
+                        "(G1/G2 yarış, sürpriz kazananlı G3 veya takip edilen atların koştuğu bir yarış olmadı.)")
         return msg
     msg.set_content(intro + "\n\n" + "\n\n".join(_text_block(i) for i in featured))
     msg.add_alternative(

@@ -39,7 +39,7 @@ def test_digest_lists_featured_races_without_betting_details(featured):
 def test_empty_digest_says_so():
     msg = build_digest([], DAY, date(2026, 11, 29))
     assert msg["Subject"].startswith("🏇 Öne çıkan yarış yok")
-    assert "öne çıkan yarış yok" in _plain(msg)
+    assert "incelendi; kayda değer yarış yok" in _plain(msg)
 
 
 def test_problem_mail_only_when_needed():

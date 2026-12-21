@@ -2,7 +2,7 @@
 
     python -m notify --start 2026-11-23 --end 2026-11-29             # print the mail text
     python -m notify --start 2026-11-23 --end 2026-11-29 --send-to-me  # send it to MAIL_FROM only
-    python -m notify --start 2026-11-23 --end 2026-11-29 --send        # send it to MAIL_TO
+    python -m notify --start 2026-11-23 --end 2026-11-29 --send        # send it to MAIL_TO and a copy to MAIL_FROM
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--db", type=Path, default=db.DEFAULT_DB_PATH)
     target = parser.add_mutually_exclusive_group()
     target.add_argument("--send-to-me", action="store_true", help="send to MAIL_FROM instead of printing")
-    target.add_argument("--send", action="store_true", help="send to MAIL_TO instead of printing")
+    target.add_argument("--send", action="store_true", help="send to MAIL_TO (and a copy to MAIL_FROM) instead of printing")
     args = parser.parse_args()
 
     conn = db.connect(args.db)
@@ -34,8 +34,9 @@ def main() -> None:
         conn.close()
     if args.send_to_me or args.send:
         config = MailConfig.from_env()
-        send(msg, config, to=(config.sender,) if args.send_to_me else None)
-        print("sent to", "MAIL_FROM" if args.send_to_me else f"MAIL_TO ({len(config.recipients)} address(es))")
+        send(msg, config, to=(config.sender,) if args.send_to_me
+             else tuple(dict.fromkeys((*config.recipients, config.sender))))
+        print("sent to", "MAIL_FROM" if args.send_to_me else f"MAIL_TO ({len(config.recipients)} address(es)) + MAIL_FROM")
     else:
         print("Subject:", msg["Subject"], "\n")
         body = msg.get_body(("plain",))
